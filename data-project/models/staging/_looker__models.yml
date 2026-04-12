@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  # ── Staging models ──────────────────────────────────────────────────────────
+
+  - name: stg_looker__distribution_centers
+    description: >
+      Staging model for the distribution centers reference table.
+      Loaded via dbt seed from a static CSV file.
+      One row per distribution center.
+    columns:
+      - name: distribution_center_id
+        description: "Unique identifier for each distribution center"
+        tests:
+          - unique
+          - not_null
+      - name: distribution_center_name
+        description: "Name of the distribution center"
+        tests:
+          - not_null
+      - name: latitude
+        description: "Latitude coordinate of the distribution center"
+      - name: longitude
+        description: "Longitude coordinate of the distribution center"
+
+  - name: stg_looker__orders
+    description: >
+      Staging model for raw orders data from the looker_ecommerce source.
+      Cleans field names and casts data types.
+      One row per order.
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "ID of the customer who placed the order"
+        tests:
+          - not_null
+      - name: status
+        description: "Current order status"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['processing', 'shipped', 'complete', 'cancelled', 'returned']
+      - name: created_at
+        description: "Timestamp when the order was created"
+        tests:
+          - not_null
+      - name: num_of_items
+        description: "Number of items included in the order"
+      - name: gender
+        description: "Gender associated with the customer account"
+
+  # ── Mart models ─────────────────────────────────────────────────────────────
+
+  - name: customers
+    description: >
+      Data mart — one row per customer with aggregated lifetime order metrics.
+      Built on stg_looker__orders. Used for customer segmentation and BI reporting.
+    columns:
+      - name: user_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: gender
+        description: "Gender of the customer (majority value across orders)"
+      - name: total_orders
+        description: "Total number of orders placed by the customer"
+      - name: total_items
+        description: "Total number of items ordered across all orders"
+      - name: total_spend
+        description: "Total spend across all orders — nulls coalesced to 0, rounded to 2dp"
+      - name: first_order_date
+        description: "Timestamp of the customer's first order"
+      - name: last_order_date
+        description: "Timestamp of the customer's most recent order"
+
+  - name: products
+    description: >
+      Data mart — one row per customer with order counts pivoted by status.
+      Built using a Jinja loop to avoid repetitive SQL.
+      Useful for funnel analysis and order lifecycle reporting.
+    columns:
+      - name: user_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+      - name: num_orders_shipped
+        description: "Count of orders with status = Shipped"
+      - name: num_orders_complete
+        description: "Count of orders with status = Complete"
+      - name: num_orders_processing
+        description: "Count of orders with status = Processing"
+      - name: num_orders_cancelled
+        description: "Count of orders with status = Cancelled"
+      - name: num_orders_returned
+        description: "Count of orders with status = Returned"
