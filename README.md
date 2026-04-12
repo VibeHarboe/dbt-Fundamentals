@@ -32,7 +32,6 @@ The project is built around a real e-commerce case study (`looker_ecommerce`) an
 
 ```
 dbt-Fundamentals/
-├── LICENSE
 ├── README.md
 ├── certificate/
 │   └── dbt_Fundamentals_certificate.pdf
