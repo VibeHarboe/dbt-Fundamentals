@@ -1,0 +1,35 @@
+name: 'looker_ecommerce'
+version: '1.0'
+config-version: 2
+
+# Profile must match an entry in profiles.yml
+profile: 'default'
+
+# File path configuration
+model-paths:    ["models"]
+seed-paths:     ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths:    ["macros"]
+test-paths:     ["tests"]
+analysis-paths: ["analyses"]
+docs-paths:     ["docs"]
+
+target-path:    "target"
+clean-targets:
+  - "target"
+  - "dbt_modules"
+
+# Model materializations by folder
+# Staging models are views — lightweight, always reflect latest source data
+# Mart models are tables — persisted for fast BI queries
+models:
+  looker_ecommerce:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+# Snapshots write to a dedicated schema
+snapshots:
+  looker_ecommerce:
+    +target_schema: snapshots
