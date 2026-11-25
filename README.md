@@ -2,7 +2,7 @@
 
 **Certification:** DataCamp – dbt Fundamentals Skill Track  
 **Completed:** May 7, 2025  
-**Author:** Vibe Harboe Christensen · Data & Analytics Engineer  
+**Author:** Vibe Harboe · AI & Automation Specialist  
 **Credential:** [View Statement of Accomplishment](https://www.datacamp.com/completed/statement-of-accomplishment/track/b243b9761b2b858cd3eaec695c9a192e4e7d413f)
 
 ---
@@ -275,8 +275,8 @@ The dbt Fundamentals track was more than a technical course — it introduced a 
 
 ## 👤 Author
 
-**Vibe Harboe Christensen**  
-Data & Analytics Engineer · Copenhagen, Denmark  
-[GitHub](https://github.com/VibeHarboe) · [LinkedIn](https://www.linkedin.com/in/vibeharboe)
+**Vibe Harboe**  
+AI & Automation Specialist · Copenhagen, Denmark  
+[GitHub](https://github.com/VibeHarboe) · [LinkedIn](https://www.linkedin.com/in/v-h-c)
 
-*This repository is part of my professional Data & Analytics Engineer portfolio, built from hands-on DataCamp coursework and real-world project experience.*
+*This repository is part of my data foundation, built from hands-on DataCamp coursework and real-world project experience.*
